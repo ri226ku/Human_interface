@@ -1,0 +1,130 @@
+:root {
+            --primary-color: #4A90E2;
+            --secondary-color: #50E3C2;
+            --bg-color: #F5F7FA;
+            --text-color: #333;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--bg-color);
+            overflow: hidden; /* スクロール禁止 */
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        /* --- 共通エリアスタイル --- */
+        .area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        /* --- 留学生エリア (上半分) --- */
+        .guest-area {
+            background-color: #e0f7fa;
+            border-bottom: 2px dashed #ccc;
+            /* 180度回転させて対面表示にする */
+            transform: rotate(180deg);
+        }
+
+        /* --- 日本人エリア (下半分) --- */
+        .host-area {
+            background-color: #fff;
+        }
+
+        /* --- メッセージ表示部 --- */
+        .message-box {
+            width: 90%;
+            min-height: 100px;
+            margin-bottom: 20px;
+            padding: 15px;
+            border-radius: 15px;
+            background: white;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            font-size: 1.2rem;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .guest-area .message-box {
+            background: #ffffff;
+            color: var(--text-color);
+        }
+
+        .host-area .message-box {
+            border: 2px solid var(--primary-color);
+        }
+
+        /* --- ボタン --- */
+        .mic-btn {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            background-color: #ccc;
+            color: white;
+            font-size: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mic-btn.listening {
+            background-color: #ff5252;
+            animation: pulse 1.5s infinite;
+        }
+
+        .host-btn { background-color: var(--primary-color); }
+        .guest-btn { background-color: var(--secondary-color); }
+
+        /* --- 関係性スライダー (日本人側のみ) --- */
+        .slider-container {
+            width: 80%;
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        input[type=range] {
+            width: 100%;
+        }
+
+        .labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        /* --- アニメーション --- */
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 82, 82, 0.7); }
+            70% { transform: scale(1.1); box-shadow: 0 0 0 10px rgba(255, 82, 82, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 82, 82, 0); }
+        }
+
+        /* --- ステータス表示 --- */
+        .status {
+            font-size: 0.9rem;
+            color: #888;
+            margin-bottom: 10px;
+            height: 1.2em;
+        }

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Table Talk Bridge</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="area guest-area">
+        <div class="status" id="status-en">Push button & Speak English</div>
+        <div class="message-box" id="output-en">
+            (Translated English will appear here)
+        </div>
+        <button class="mic-btn guest-btn" id="btn-en">🎤</button>
+    </div>
+
+    <div class="area host-area">
+        <div class="status" id="status-ja">ボタンを押して日本語で話す</div>
+        <div class="message-box" id="output-ja">
+            (翻訳された日本語がここに表示されます)
+        </div>
+        <button class="mic-btn host-btn" id="btn-ja">🎤</button>
+
+        <div class="slider-container">
+            <label>関係性 (Relationship)</label>
+            <input type="range" id="relationship" min="1" max="5" value="3">
+            <div class="labels">
+                <span>Formal<br>(初対面)</span>
+                <span>Casual<br>(親友)</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
