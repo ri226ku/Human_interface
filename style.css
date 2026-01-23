@@ -1,130 +1,397 @@
 :root {
-            --primary-color: #4A90E2;
-            --secondary-color: #50E3C2;
-            --bg-color: #F5F7FA;
-            --text-color: #333;
-        }
+    --primary-color: #4A90E2;
+    --secondary-color: #50E3C2;
+    --bg-color: #F5F7FA;
+    --text-color: #333;
+}
 
-        body, html {
-            margin: 0;
-            padding: 0;
-            height: 100%;
-            font-family: 'Helvetica Neue', Arial, sans-serif;
-            background-color: var(--bg-color);
-            overflow: hidden; /* スクロール禁止 */
-        }
+/* ===== Base ===== */
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    background-color: var(--bg-color);
+    overflow: hidden; /* スクロール禁止 */
+}
 
-        .container {
-            display: flex;
-            flex-direction: column;
-            height: 100%;
-        }
+/* ===== Container ===== */
+.container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
 
-        /* --- 共通エリアスタイル --- */
-        .area {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-            box-sizing: border-box;
-            position: relative;
-        }
+/* --- 共通エリアスタイル --- */
+.area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+    position: relative;
+}
 
-        /* --- 留学生エリア (上半分) --- */
-        .guest-area {
-            background-color: #e0f7fa;
-            border-bottom: 2px dashed #ccc;
-            /* 180度回転させて対面表示にする */
-            transform: rotate(180deg);
-        }
+/* --- 留学生エリア (上半分) --- */
+.guest-area {
+    background-color: #e0f7fa;
+    border-bottom: 2px dashed #ccc;
+    /* 180度回転させて対面表示にする */
+    transform: rotate(180deg);
+}
 
-        /* --- 日本人エリア (下半分) --- */
-        .host-area {
-            background-color: #fff;
-        }
+/* --- 日本人エリア (下半分) --- */
+.host-area {
+    background-color: #fff;
+}
 
-        /* --- メッセージ表示部 --- */
-        .message-box {
-            width: 90%;
-            min-height: 100px;
-            margin-bottom: 20px;
-            padding: 15px;
-            border-radius: 15px;
-            background: white;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            font-size: 1.2rem;
-            text-align: center;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        
-        .guest-area .message-box {
-            background: #ffffff;
-            color: var(--text-color);
-        }
+/* --- ステータス表示 --- */
+.status {
+    font-size: 0.9rem;
+    color: #888;
+    margin-bottom: 10px;
+    height: 1.2em;
+}
 
-        .host-area .message-box {
-            border: 2px solid var(--primary-color);
-        }
+/* --- メッセージ表示部 --- */
+.message-box {
+    width: 90%;
+    min-height: 100px;
+    margin-bottom: 20px;
+    padding: 15px;
+    border-radius: 15px;
+    background: white;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    font-size: 1.2rem;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
 
-        /* --- ボタン --- */
-        .mic-btn {
-            width: 80px;
-            height: 80px;
-            border-radius: 50%;
-            border: none;
-            cursor: pointer;
-            background-color: #ccc;
-            color: white;
-            font-size: 30px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-            transition: all 0.2s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
+.guest-area .message-box {
+    background: #ffffff;
+    color: var(--text-color);
+}
 
-        .mic-btn.listening {
-            background-color: #ff5252;
-            animation: pulse 1.5s infinite;
-        }
+.host-area .message-box {
+    border: 2px solid var(--primary-color);
+}
 
-        .host-btn { background-color: var(--primary-color); }
-        .guest-btn { background-color: var(--secondary-color); }
+/* --- ボタン --- */
+.mic-btn {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    background-color: #ccc;
+    color: white;
+    font-size: 30px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
 
-        /* --- 関係性スライダー (日本人側のみ) --- */
-        .slider-container {
-            width: 80%;
-            margin-top: 20px;
-            text-align: center;
-        }
-        
-        input[type=range] {
-            width: 100%;
-        }
+.mic-btn.listening {
+    background-color: #ff5252;
+    animation: pulse 1.5s infinite;
+}
 
-        .labels {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.8rem;
-            color: #666;
-            margin-top: 5px;
-        }
+.host-btn { background-color: var(--primary-color); }
+.guest-btn { background-color: var(--secondary-color); }
 
-        /* --- アニメーション --- */
-        @keyframes pulse {
-            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 82, 82, 0.7); }
-            70% { transform: scale(1.1); box-shadow: 0 0 0 10px rgba(255, 82, 82, 0); }
-            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 82, 82, 0); }
-        }
+/* --- 関係性スライダー --- */
+.slider-container {
+    width: 80%;
+    margin-top: 20px;
+    text-align: center;
+}
 
-        /* --- ステータス表示 --- */
-        .status {
-            font-size: 0.9rem;
-            color: #888;
-            margin-bottom: 10px;
-            height: 1.2em;
-        }
+/* デフォルトでは日本語スライダーのみ表示 */
+#slider-en-container {
+    display: none;
+}
+
+/* スライダーの回転制御（ゲスト側は親画面が180度なので、スライダーだけ再回転） */
+.guest-area .slider-container {
+    transform: rotate(180deg);
+}
+.host-area .slider-container {
+    transform: rotate(0deg);
+}
+
+.relationship-value{
+    margin-top: 5px;
+    font-size: 1rem;
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+.labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: #666;
+    margin-top: 5px;
+}
+
+/* --- 5段階の白丸を重ねる --- */
+.range-wrap{
+  position: relative;
+  width: 100%;
+  margin-top: 10px;
+}
+
+/* range本体（塗りつぶしはJSで更新） */
+#relationship,
+#relationship-en{
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: #ddd;
+  outline: none;
+  margin: 0;
+}
+
+/* つまみ（Chrome） */
+#relationship::-webkit-slider-thumb,
+#relationship-en::-webkit-slider-thumb{
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--primary-color);
+  border: 2px solid #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  position: relative;
+  z-index: 3;
+}
+
+/* つまみ（Firefox） */
+#relationship::-moz-range-thumb,
+#relationship-en::-moz-range-thumb{
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--primary-color);
+  border: 2px solid #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  position: relative;
+  z-index: 3;
+}
+
+/* 白丸（5つ） */
+.relationship-ticks,
+.relationship-ticks-en{
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none; /* クリックはスライダーに通す */
+  z-index: 2;
+}
+
+.relationship-ticks span,
+.relationship-ticks-en span{
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;     /* 白丸 */
+  border: 2px solid black;
+  box-sizing: border-box;
+}
+
+/* 現在値までを強調（任意：見やすい） */
+.relationship-ticks span.active,
+.relationship-ticks-en span.active{
+  border-color: var(--primary-color);
+}
+
+/* 現在値の丸を塗りつぶし（任意） */
+.relationship-ticks span.current,
+.relationship-ticks-en span.current{
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+/* --- アニメーション --- */
+@keyframes pulse {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 82, 82, 0.7); }
+    70% { transform: scale(1.1); box-shadow: 0 0 0 10px rgba(255, 82, 82, 0); }
+    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 82, 82, 0); }
+}
+
+/* ===== Hamburger Menu ===== */
+.menu-btn-check {
+    display: none;
+}
+
+.menu-btn {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--primary-color);
+    border-radius: 5px;
+    cursor: pointer;
+    z-index: 102;
+}
+
+.menu-btn span {
+    display: block;
+    height: 3px;
+    width: 25px;
+    background-color: white;
+    position: relative;
+    transition: all 0.3s ease-in-out;
+}
+
+.menu-btn span::before,
+.menu-btn span::after {
+    content: '';
+    display: block;
+    height: 3px;
+    width: 25px;
+    background-color: white;
+    position: absolute;
+    transition: all 0.3s ease-in-out;
+}
+
+.menu-btn span::before { top: -8px; }
+.menu-btn span::after  { top: 8px; }
+
+.menu-btn-check:checked + .menu-btn span {
+    background-color: transparent;
+}
+.menu-btn-check:checked + .menu-btn span::before {
+    top: 0;
+    transform: rotate(45deg);
+}
+.menu-btn-check:checked + .menu-btn span::after {
+    top: 0;
+    transform: rotate(-45deg);
+}
+
+.menu-content {
+    width: 250px;
+    height: 100%;
+    position: fixed;
+    top: 0;
+    left: -250px;
+    background-color: #333;
+    transition: all 0.3s ease-in-out;
+    padding-top: 60px;
+    box-sizing: border-box;
+    z-index: 101;
+}
+
+.menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease-in-out;
+    z-index: 100;
+}
+
+.menu-btn-check:checked ~ .menu-content {
+    left: 0;
+}
+.menu-btn-check:checked ~ .menu-overlay {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.menu-content ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.menu-content ul li a {
+    display: block;
+    padding: 15px 20px;
+    color: white;
+    text-decoration: none;
+    border-bottom: 1px solid #555;
+    transition: background-color 0.3s;
+}
+.menu-content ul li a:hover {
+    background-color: #555;
+}
+
+/* ===== Foreigner Mode（既存ロジック） ===== */
+.container.foreigner-mode {
+    flex-direction: column-reverse;
+}
+
+.container.foreigner-mode .guest-area {
+    transform: rotate(0deg);
+}
+
+.container.foreigner-mode .host-area {
+    transform: rotate(180deg);
+}
+
+/* Foreignerモードではスライダーの表示と回転を切り替え */
+.container.foreigner-mode #slider-ja-container {
+    display: none;
+}
+.container.foreigner-mode #slider-en-container {
+    display: block;
+}
+.container.foreigner-mode .guest-area .slider-container {
+    transform: rotate(0deg);
+}
+.container.foreigner-mode .host-area .slider-container {
+    transform: rotate(180deg);
+}
+
+/* ===== ★ 追加：上下入れ替えボタン（右側の丸） ===== */
+.swap-btn{
+    position: fixed;
+    right: 18px;
+    top: 44%;
+    transform: translateY(-50%);
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: #fff;
+    border: 3px solid #111;
+    cursor: pointer;
+    z-index: 99; /* メニューoverlay(100)より下にして、メニュー中は触れないように */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.12);
+}
+
+.swap-btn:hover{
+    transform: translateY(-50%) scale(1.03);
+}
+.swap-btn:active{
+    transform: translateY(-50%) scale(0.98);
+}
+
+.swap-btn__icon{
+    font-size: 34px;
+    line-height: 1;
+}

@@ -1,12 +1,30 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Table Talk Bridge</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+
+<div class="hamburger-menu">
+    <input type="checkbox" id="menu-btn-check" class="menu-btn-check">
+    <label for="menu-btn-check" class="menu-btn"><span></span></label>
+    <div class="menu-overlay"></div>
+    <div class="menu-content">
+        <ul>
+            <li><a href="#" id="foreigner-mode-btn">Swap screens</a></li>
+            <li><a href="#" id="reading-speed-btn">読み上げ速度</a></li>
+            <li><a href="#" id="history-btn">履歴</a></li>
+        </ul>
+    </div>
+</div>
+
+<!-- ★ 追加：上下入れ替えボタン（2枚目のイメージ） -->
+<button id="swap-btn" class="swap-btn" type="button" aria-label="上下の画面を入れ替える" aria-pressed="false">
+    <span class="swap-btn__icon" aria-hidden="true">⇅</span>
+</button>
 
 <div class="container">
     <div class="area guest-area">
@@ -15,6 +33,25 @@
             (Translated English will appear here)
         </div>
         <button class="mic-btn guest-btn" id="btn-en">🎤</button>
+
+        <div class="slider-container" id="slider-en-container">
+            <label>Relationship</label>
+            <div class="range-wrap">
+                <input type="range" id="relationship-en" min="1" max="5" value="3" step="1">
+                <div class="relationship-ticks-en">
+                    <span data-value="1"></span>
+                    <span data-value="2"></span>
+                    <span data-value="3"></span>
+                    <span data-value="4"></span>
+                    <span data-value="5"></span>
+                </div>
+            </div>
+            <div id="relationship-value-en" class="relationship-value">Neutral</div>
+            <div class="labels">
+                <span>Formal</span>
+                <span>Casual</span>
+            </div>
+        </div>
     </div>
 
     <div class="area host-area">
@@ -24,12 +61,22 @@
         </div>
         <button class="mic-btn host-btn" id="btn-ja">🎤</button>
 
-        <div class="slider-container">
+        <div class="slider-container" id="slider-ja-container">
             <label>関係性 (Relationship)</label>
-            <input type="range" id="relationship" min="1" max="5" value="3">
+            <div class="range-wrap">
+                <input type="range" id="relationship" min="1" max="5" value="3" step="1">
+                <div class="relationship-ticks">
+                    <span data-value="1"></span>
+                    <span data-value="2"></span>
+                    <span data-value="3"></span>
+                    <span data-value="4"></span>
+                    <span data-value="5"></span>
+                </div>
+            </div>
+            <div id="relationship-value" class="relationship-value">Neutral</div>
             <div class="labels">
-                <span>Formal<br>(初対面)</span>
-                <span>Casual<br>(親友)</span>
+                <span>丁寧</span>
+                <span>親しい</span>
             </div>
         </div>
     </div>
