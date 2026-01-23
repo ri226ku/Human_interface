@@ -1,7 +1,6 @@
 // ==========================================
 // 1. ここにGemini APIキーを入れてください
 // ==========================================
-const API_KEY = 'AIzaSyA40_PUz1SomxsfdPesRjhShPQMTHXzarA'; 
 // 要素の取得
 const btnJa = document.getElementById('btn-ja');
 const btnEn = document.getElementById('btn-en');
