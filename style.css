@@ -49,6 +49,8 @@ body, html {
 /* --- 日本人エリア (下半分) --- */
 .host-area {
     background-color: #fff;
+
+    padding-top: 30px;
 }
 
 /* --- ステータス表示 --- */
@@ -99,6 +101,8 @@ body, html {
     display: flex;
     align-items: center;
     justify-content: center;
+
+    flex-shrink: 0;
 }
 
 .mic-btn.listening {
