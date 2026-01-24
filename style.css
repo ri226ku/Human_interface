@@ -20,7 +20,7 @@ body, html {
     display: flex;
     flex-direction: column;
     height: 100%;
-    position: relative;
+    position: relative; /* ボタンの配置基準 */
 }
 
 /* --- 共通エリアスタイル --- */
@@ -34,6 +34,7 @@ body, html {
     box-sizing: border-box;
     position: relative;
 
+    /* レイアウト崩れ防止 */
     min-height: 0;
     overflow: hidden;
 }
@@ -49,7 +50,7 @@ body, html {
 /* --- 日本人エリア (下半分) --- */
 .host-area {
     background-color: #fff;
-
+    /* 上部が見切れないように余白を追加 */
     padding-top: 30px;
 }
 
@@ -102,6 +103,7 @@ body, html {
     align-items: center;
     justify-content: center;
 
+    /* 変形防止（楕円になるのを防ぐ） */
     flex-shrink: 0;
 }
 
@@ -133,19 +135,41 @@ body, html {
     transform: rotate(0deg);
 }
 
+/* --- ★変更：スライダーヘッダー（左・中・右の配置） --- */
+.slider-header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    margin-bottom: 5px;
+    width: 100%;
+}
+
+.slider-header label {
+    font-weight: bold;
+    font-size: 1rem;
+    white-space: nowrap;
+}
+
+.side-label {
+    font-size: 0.85rem;
+    color: #555;
+    /* PCでは少し小さめ */
+}
+
+/* 左寄せ */
+.slider-header .side-label:first-child {
+    text-align: left;
+}
+/* 右寄せ */
+.slider-header .side-label:last-child {
+    text-align: right;
+}
+
 .relationship-value{
     margin-top: 5px;
     font-size: 1rem;
     color: var(--primary-color);
     font-weight: bold;
-}
-
-.labels {
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.8rem;
-    color: #666;
-    margin-top: 5px;
 }
 
 /* --- 5段階の白丸を重ねる --- */
@@ -155,7 +179,7 @@ body, html {
   margin-top: 10px;
 }
 
-/* range本体（塗りつぶしはJSで更新） */
+/* range本体 */
 #relationship,
 #relationship-en{
   -webkit-appearance: none;
@@ -206,7 +230,7 @@ body, html {
   transform: translateY(-50%);
   display: flex;
   justify-content: space-between;
-  pointer-events: none; /* クリックはスライダーに通す */
+  pointer-events: none;
   z-index: 2;
 }
 
@@ -215,18 +239,16 @@ body, html {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: #fff;     /* 白丸 */
+  background: #fff;
   border: 2px solid black;
   box-sizing: border-box;
 }
 
-/* 現在値までを強調（任意：見やすい） */
 .relationship-ticks span.active,
 .relationship-ticks-en span.active{
   border-color: var(--primary-color);
 }
 
-/* 現在値の丸を塗りつぶし（任意） */
 .relationship-ticks span.current,
 .relationship-ticks-en span.current{
   background: var(--primary-color);
@@ -241,9 +263,7 @@ body, html {
 }
 
 /* ===== Hamburger Menu ===== */
-.menu-btn-check {
-    display: none;
-}
+.menu-btn-check { display: none; }
 
 .menu-btn {
     position: fixed;
@@ -283,17 +303,9 @@ body, html {
 .menu-btn span::before { top: -8px; }
 .menu-btn span::after  { top: 8px; }
 
-.menu-btn-check:checked + .menu-btn span {
-    background-color: transparent;
-}
-.menu-btn-check:checked + .menu-btn span::before {
-    top: 0;
-    transform: rotate(45deg);
-}
-.menu-btn-check:checked + .menu-btn span::after {
-    top: 0;
-    transform: rotate(-45deg);
-}
+.menu-btn-check:checked + .menu-btn span { background-color: transparent; }
+.menu-btn-check:checked + .menu-btn span::before { top: 0; transform: rotate(45deg); }
+.menu-btn-check:checked + .menu-btn span::after { top: 0; transform: rotate(-45deg); }
 
 .menu-content {
     width: 250px;
@@ -321,19 +333,10 @@ body, html {
     z-index: 100;
 }
 
-.menu-btn-check:checked ~ .menu-content {
-    left: 0;
-}
-.menu-btn-check:checked ~ .menu-overlay {
-    opacity: 1;
-    pointer-events: auto;
-}
+.menu-btn-check:checked ~ .menu-content { left: 0; }
+.menu-btn-check:checked ~ .menu-overlay { opacity: 1; pointer-events: auto; }
 
-.menu-content ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
+.menu-content ul { list-style: none; padding: 0; margin: 0; }
 .menu-content ul li a {
     display: block;
     padding: 15px 20px;
@@ -342,44 +345,24 @@ body, html {
     border-bottom: 1px solid #555;
     transition: background-color 0.3s;
 }
-.menu-content ul li a:hover {
-    background-color: #555;
-}
+.menu-content ul li a:hover { background-color: #555; }
 
 /* ===== Foreigner Mode（既存ロジック） ===== */
-.container.foreigner-mode {
-    flex-direction: column-reverse;
-}
+.container.foreigner-mode { flex-direction: column-reverse; }
+.container.foreigner-mode .guest-area { transform: rotate(0deg); }
+.container.foreigner-mode .host-area { transform: rotate(180deg); }
 
-.container.foreigner-mode .guest-area {
-    transform: rotate(0deg);
-}
+.container.foreigner-mode #slider-ja-container { display: none; }
+.container.foreigner-mode #slider-en-container { display: block; }
+.container.foreigner-mode .guest-area .slider-container { transform: rotate(0deg); }
+.container.foreigner-mode .host-area .slider-container { transform: rotate(180deg); }
 
-.container.foreigner-mode .host-area {
-    transform: rotate(180deg);
-}
-
-/* Foreignerモードではスライダーの表示と回転を切り替え */
-.container.foreigner-mode #slider-ja-container {
-    display: none;
-}
-.container.foreigner-mode #slider-en-container {
-    display: block;
-}
-.container.foreigner-mode .guest-area .slider-container {
-    transform: rotate(0deg);
-}
-.container.foreigner-mode .host-area .slider-container {
-    transform: rotate(180deg);
-}
-
-/* ===== ★ 追加：上下入れ替えボタン（右側の丸） ===== */
+/* ===== ★変更：上下入れ替えボタン（コンテナ内絶対配置） ===== */
 .swap-btn{
-    /* position: fixed; */
     position: absolute;
     right: 18px;
-    top: 50%;
-    transform: translateY(-50%);
+    top: 50%; /* 親コンテナのちょうど真ん中 */
+    transform: translateY(-50%); /* ボタンの中心を合わせる */
     width: 70px;
     height: 70px;
     border-radius: 50%;
@@ -393,246 +376,76 @@ body, html {
     box-shadow: 0 10px 24px rgba(0,0,0,0.12);
 }
 
-.swap-btn:hover{
-    transform: translateY(-50%) scale(1.03);
-}
-.swap-btn:active{
-    transform: translateY(-50%) scale(0.98);
-}
+.swap-btn:hover{ transform: translateY(-50%) scale(1.03); }
+.swap-btn:active{ transform: translateY(-50%) scale(0.98); }
+.swap-btn__icon{ font-size: 34px; line-height: 1; }
 
-.swap-btn__icon{
-
-    font-size: 34px;
-
-    line-height: 1;
-
-}
-
-
-
-/* ===== ★ Reading Speed Modal ===== */
-.speed-actions{
-  margin-top: 14px;
-  display: flex;
-  justify-content: center;
-}
-
+/* ===== Reading Speed Modal ===== */
+.speed-actions{ margin-top: 14px; display: flex; justify-content: center; }
 .speed-ok-btn{
-  padding: 10px 26px;
-  font-size: 1rem;
-  font-weight: 800;
-  border-radius: 10px;
-  border: 2px solid var(--primary-color);
-  background: var(--primary-color);
-  color: #fff;
-  cursor: pointer;
-  transition: transform 0.15s ease, opacity 0.15s ease;
+  padding: 10px 26px; font-size: 1rem; font-weight: 800;
+  border-radius: 10px; border: 2px solid var(--primary-color);
+  background: var(--primary-color); color: #fff;
+  cursor: pointer; transition: transform 0.15s ease, opacity 0.15s ease;
 }
-
-.speed-ok-btn:hover{
-  opacity: 0.92;
-  transform: translateY(-1px);
-}
-
-.speed-ok-btn:active{
-  transform: translateY(0px);
-}
-
+.speed-ok-btn:hover{ opacity: 0.92; transform: translateY(-1px); }
+.speed-ok-btn:active{ transform: translateY(0px); }
 
 .modal-overlay {
-
-    position: fixed;
-
-    top: 0;
-
-    left: 0;
-
-    width: 100%;
-
-    height: 100%;
-
+    position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%;
     background: rgba(0, 0, 0, 0.6);
-
     z-index: 200;
-
-    display: flex;
-
-    justify-content: center;
-
-    align-items: center;
-
+    display: flex; justify-content: center; align-items: center;
 }
-
-
-
 .modal-content {
-
-    background: #fff;
-
-    padding: 30px;
-
-    border-radius: 15px;
-
-    width: 90%;
-
-    max-width: 400px;
-
-    text-align: center;
-
-    position: relative;
-
-    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-
+    background: #fff; padding: 30px; border-radius: 15px;
+    width: 90%; max-width: 400px; text-align: center;
+    position: relative; box-shadow: 0 5px 15px rgba(0,0,0,0.3);
 }
-
-
-
 .modal-close-btn {
-
-    position: absolute;
-
-    top: 10px;
-
-    right: 15px;
-
-    background: none;
-
-    border: none;
-
-    font-size: 28px;
-
-    cursor: pointer;
-
-    color: #888;
-
+    position: absolute; top: 10px; right: 15px;
+    background: none; border: none; font-size: 28px;
+    cursor: pointer; color: #888;
 }
-
-
-
-.modal-content h2 {
-
-    margin-top: 0;
-
-    margin-bottom: 25px;
-
-    color: var(--text-color);
-
-}
-
-
-
-.modal-options {
-
-    display: flex;
-
-    justify-content: center;
-
-    gap: 20px;
-
-}
-
-
-
+.modal-content h2 { margin-top: 0; margin-bottom: 25px; color: var(--text-color); }
+.modal-options { display: flex; justify-content: center; gap: 20px; }
 .modal-option-btn {
-
-    padding: 12px 25px;
-
-    font-size: 1rem;
-
-    cursor: pointer;
-
-    border-radius: 8px;
-
-    border: 2px solid var(--primary-color);
-
-    background: #fff;
-
-    color: var(--primary-color);
-
-    font-weight: bold;
-
+    padding: 12px 25px; font-size: 1rem; cursor: pointer;
+    border-radius: 8px; border: 2px solid var(--primary-color);
+    background: #fff; color: var(--primary-color); font-weight: bold;
     transition: all 0.2s ease;
-
 }
+.modal-option-btn:hover { background: var(--primary-color); color: #fff; }
 
-
-
-.modal-option-btn:hover {
-
-    background: var(--primary-color);
-
-    color: #fff;
-
-}
-
-.speed-slider-wrap{
-  margin-top: 10px;
-}
-
+.speed-slider-wrap{ margin-top: 10px; }
 #speed-range{
-  -webkit-appearance: none;
-  appearance: none;
-  width: 100%;
-  height: 8px;
-  border-radius: 999px;
-  background: #ddd; /* JSで塗り分け */
-  outline: none;
-  margin: 0;
+  -webkit-appearance: none; appearance: none;
+  width: 100%; height: 8px; border-radius: 999px;
+  background: #ddd; outline: none; margin: 0;
 }
-
-/* つまみ（Chrome） */
 #speed-range::-webkit-slider-thumb{
-  -webkit-appearance: none;
-  appearance: none;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: var(--primary-color);
-  border: 2px solid #fff;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
-  cursor: pointer;
+  -webkit-appearance: none; appearance: none;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--primary-color); border: 2px solid #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2); cursor: pointer;
 }
-
-/* つまみ（Firefox） */
 #speed-range::-moz-range-thumb{
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: var(--primary-color);
-  border: 2px solid #fff;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
-  cursor: pointer;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--primary-color); border: 2px solid #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2); cursor: pointer;
 }
-
 .speed-ticks{
-  display: flex;
-  justify-content: space-between;
-  margin-top: 12px;
-  font-weight: 700;
-  color: #444;
-  user-select: none;
+  display: flex; justify-content: space-between;
+  margin-top: 12px; font-weight: 700; color: #444; user-select: none;
 }
-
-.speed-ticks span{
-  cursor: pointer;           /* ラベルもクリックできるように */
-  padding: 4px 6px;
-  border-radius: 8px;
-}
-
-.speed-ticks span.active{
-  color: var(--primary-color);
-  background: rgba(74, 144, 226, 0.12);
-}
-
-.speed-current{
-  margin-top: 10px;
-  font-weight: 800;
-  color: var(--primary-color);
-}
+.speed-ticks span{ cursor: pointer; padding: 4px 6px; border-radius: 8px; }
+.speed-ticks span.active{ color: var(--primary-color); background: rgba(74, 144, 226, 0.12); }
+.speed-current{ margin-top: 10px; font-weight: 800; color: var(--primary-color); }
 
 /* ===== スマホ用レスポンシブ設定 ===== */
 @media (max-width: 768px) {
-    /* --- ⇅ボタンの調整（先ほどのコード） --- */
+    /* ⇅ボタンを小さく */
     .swap-btn {
         width: 50px;
         height: 50px;
@@ -642,14 +455,6 @@ body, html {
         font-size: 24px;
     }
 
-    /* --- ★追加：マイクボタンの修正 --- */
-    .mic-btn {
-        flex-shrink: 0;  /* これが重要！押し潰されなくなります */
-        
-        /* もしスマホで80pxが大きすぎると感じる場合は、
-           以下のコメントを外してサイズを調整してください */
-        /* width: 60px; */
-        /* height: 60px; */
-        /* font-size: 24px; */
-    }
+    /* マイクボタン（サイズ調整したい場合はここで） */
+    /* .mic-btn { width: 60px; height: 60px; font-size: 24px; } */
 }
