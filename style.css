@@ -457,5 +457,5 @@ body, html {
     }
 
     /* マイクボタン（サイズ調整したい場合はここで） */
-    /* .mic-btn { width: 60px; height: 60px; font-size: 24px; } */
+    .mic-btn { width: 60px; height: 60px; font-size: 24px; }
 }
