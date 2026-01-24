@@ -45,6 +45,7 @@ body, html {
     border-bottom: 2px dashed #ccc;
     /* 180度回転させて対面表示にする */
     transform: rotate(180deg);
+    padding-top: 35px;
 }
 
 /* --- 日本人エリア (下半分) --- */
