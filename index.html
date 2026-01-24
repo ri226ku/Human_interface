@@ -83,5 +83,29 @@
 </div>
 
 <script src="script.js"></script>
+
+<!-- ★ Reading Speed Modal -->
+<div id="speed-modal" class="modal-overlay" style="display: none;">
+  <div class="modal-content">
+    <button class="modal-close-btn" type="button">&times;</button>
+
+    <h2>読み上げ速度を選択</h2>
+
+    <div class="speed-slider-wrap">
+      <input id="speed-range" type="range" min="0" max="2" step="1" value="1" aria-label="読み上げ速度" />
+      <div class="speed-ticks" aria-hidden="true">
+        <span data-step="0">×0.8</span>
+        <span data-step="1">×1.0</span>
+        <span data-step="2">×1.2</span>
+      </div>
+
+      <div id="speed-current" class="speed-current">×1.0</div>
+      <div class="speed-actions">
+        <button id="speed-ok-btn", class="speed-ok-btn", type="button">OK</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 </body>
 </html>
