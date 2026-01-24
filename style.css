@@ -626,3 +626,26 @@ body, html {
   color: var(--primary-color);
 }
 
+/* ===== スマホ用レスポンシブ設定 ===== */
+@media (max-width: 768px) {
+    /* --- ⇅ボタンの調整（先ほどのコード） --- */
+    .swap-btn {
+        width: 50px;
+        height: 50px;
+        right: 10px;
+    }
+    .swap-btn__icon {
+        font-size: 24px;
+    }
+
+    /* --- ★追加：マイクボタンの修正 --- */
+    .mic-btn {
+        flex-shrink: 0;  /* これが重要！押し潰されなくなります */
+        
+        /* もしスマホで80pxが大きすぎると感じる場合は、
+           以下のコメントを外してサイズを調整してください */
+        /* width: 60px; */
+        /* height: 60px; */
+        /* font-size: 24px; */
+    }
+}
