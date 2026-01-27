@@ -309,11 +309,11 @@ body, html {
 .menu-btn-check:checked + .menu-btn span::after { top: 0; transform: rotate(-45deg); }
 
 .menu-content {
-    width: 250px;
+    width: 270px;
     height: 100%;
     position: fixed;
     top: 0;
-    left: -250px;
+    left: -270px;
     background-color: #333;
     transition: all 0.3s ease-in-out;
     padding-top: 60px;
@@ -458,4 +458,21 @@ body, html {
 
     /* マイクボタン（サイズ調整したい場合はここで） */
     .mic-btn { width: 70px; height: 70px; font-size: 27px; }
+}
+
+/* マイクSVG */
+.mic-icon{
+  width: 34px;
+  height: 34px;
+  display: block;
+}
+
+/* 線アイコンの色（画像っぽく黒） */
+.mic-btn{
+  color: #111;
+}
+
+/* 録音中（赤背景）だけ白にしたい場合はこれをON */
+.mic-btn.listening{
+  color: #fff;
 }

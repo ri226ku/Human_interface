@@ -1,111 +1,164 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Table Talk Bridge</title>
-    <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Table Talk Bridge</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-<div class="hamburger-menu">
-    <input type="checkbox" id="menu-btn-check" class="menu-btn-check">
-    <label for="menu-btn-check" class="menu-btn"><span></span></label>
+  <!-- ===== Hamburger Menu ===== -->
+  <div class="hamburger-menu">
+    <input type="checkbox" id="menu-btn-check" class="menu-btn-check" />
+    <label for="menu-btn-check" class="menu-btn" aria-label="メニューを開く">
+      <span></span>
+    </label>
+
     <div class="menu-overlay"></div>
-    <div class="menu-content">
-        <ul>
-            <li><a href="#" id="foreigner-mode-btn">Swap screens</a></li>
-            <li><a href="#" id="reading-speed-btn">読み上げ速度</a></li>
-            <li><a href="#" id="history-btn">履歴</a></li>
-        </ul>
+
+    <div class="menu-content" role="navigation" aria-label="メニュー">
+      <ul>
+        <li><a href="#" id="foreigner-mode-btn">Switch screens (入れ替え)</a></li>
+        <li><a href="#" id="reading-speed-btn">Reading speed (読み上げ速度)</a></li>
+        <li><a href="#" id="history-btn">History (履歴)</a></li>
+      </ul>
     </div>
-</div>
+  </div>
 
-<div id="speed-modal" class="modal-overlay" style="display: none;">
-  <div class="modal-content">
-    <button class="modal-close-btn" type="button">&times;</button>
+  <!-- ===== Reading Speed Modal ===== -->
+  <div id="speed-modal" class="modal-overlay" style="display: none;">
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="speed-modal-title">
+      <button class="modal-close-btn" type="button" aria-label="閉じる">&times;</button>
 
-    <h2>読み上げ速度を選択</h2>
+      <h2 id="speed-modal-title">読み上げ速度を選択</h2>
 
-    <div class="speed-slider-wrap">
-      <input id="speed-range" type="range" min="0" max="2" step="1" value="1" aria-label="読み上げ速度" />
-      <div class="speed-ticks" aria-hidden="true">
-        <span data-step="0">×0.8</span>
-        <span data-step="1">×1.0</span>
-        <span data-step="2">×1.2</span>
-      </div>
+      <div class="speed-slider-wrap">
+        <input
+          id="speed-range"
+          type="range"
+          min="0"
+          max="2"
+          step="1"
+          value="1"
+          aria-label="読み上げ速度"
+        />
 
-      <div id="speed-current" class="speed-current">×1.0</div>
-      <div class="speed-actions">
-        <button id="speed-ok-btn" class="speed-ok-btn" type="button">OK</button>
+        <div class="speed-ticks" aria-hidden="true">
+          <span data-step="0">×0.8</span>
+          <span data-step="1">×1.0</span>
+          <span data-step="2">×1.2</span>
+        </div>
+
+        <div id="speed-current" class="speed-current">×1.0</div>
+
+        <div class="speed-actions">
+          <button id="speed-ok-btn" class="speed-ok-btn" type="button">OK</button>
+        </div>
       </div>
     </div>
   </div>
-</div>
 
-<div class="container">
+  <!-- ===== Main Container ===== -->
+  <div class="container">
+    <!-- ===== Guest Area (Top) ===== -->
     <div class="area guest-area">
-        <div class="status" id="status-en">Push button & Speak English</div>
-        <div class="message-box" id="output-en">
-            (Translated English will appear here)
-        </div>
-        <button class="mic-btn guest-btn" id="btn-en">🎤</button>
+      <div class="status" id="status-en">Push button &amp; Speak English</div>
 
-        <div class="slider-container" id="slider-en-container">
-            <div class="slider-header">
-                <span class="side-label">Formal</span>
-                <label>Relationship</label>
-                <span class="side-label">Casual</span>
-            </div>
-            
-            <div class="range-wrap">
-                <input type="range" id="relationship-en" min="1" max="5" value="3" step="1">
-                <div class="relationship-ticks-en">
-                    <span data-value="1"></span>
-                    <span data-value="2"></span>
-                    <span data-value="3"></span>
-                    <span data-value="4"></span>
-                    <span data-value="5"></span>
-                </div>
-            </div>
-            <div id="relationship-value-en" class="relationship-value">Neutral</div>
+      <div class="message-box" id="output-en">
+        (Translated English will appear here)
+      </div>
+
+      <!-- 🎤 -> SVG mic icon -->
+      <button class="mic-btn guest-btn" id="btn-en" aria-label="Speak English">
+        <svg class="mic-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="2.8" width="6" height="10.8" rx="3"></rect>
+            <path d="M12 6v4.5"></path>
+            <path d="M5 11a7 7 0 0 0 14 0"></path>
+            <path d="M12 18v3"></path>
+            <path d="M8 21h8"></path>
+          </g>
+        </svg>
+      </button>
+
+      <div class="slider-container" id="slider-en-container">
+        <div class="slider-header">
+          <span class="side-label">Formal</span>
+          <label>Relationship</label>
+          <span class="side-label">Casual</span>
         </div>
+
+        <div class="range-wrap">
+          <input type="range" id="relationship-en" min="1" max="5" value="3" step="1" />
+          <div class="relationship-ticks-en">
+            <span data-value="1"></span>
+            <span data-value="2"></span>
+            <span data-value="3"></span>
+            <span data-value="4"></span>
+            <span data-value="5"></span>
+          </div>
+        </div>
+
+        <div id="relationship-value-en" class="relationship-value">Neutral</div>
+      </div>
     </div>
 
+    <!-- ===== Host Area (Bottom) ===== -->
     <div class="area host-area">
-        <div class="status" id="status-ja">ボタンを押して日本語で話す</div>
-        <div class="message-box" id="output-ja">
-            (翻訳された日本語がここに表示されます)
-        </div>
-        <button class="mic-btn host-btn" id="btn-ja">🎤</button>
+      <div class="status" id="status-ja">ボタンを押して日本語で話す</div>
 
-        <div class="slider-container" id="slider-ja-container">
-            <div class="slider-header">
-                <span class="side-label">丁寧</span>
-                <label>関係性 (Relationship)</label>
-                <span class="side-label">親しい</span>
-            </div>
+      <div class="message-box" id="output-ja">
+        (翻訳された日本語がここに表示されます)
+      </div>
 
-            <div class="range-wrap">
-                <input type="range" id="relationship" min="1" max="5" value="3" step="1">
-                <div class="relationship-ticks">
-                    <span data-value="1"></span>
-                    <span data-value="2"></span>
-                    <span data-value="3"></span>
-                    <span data-value="4"></span>
-                    <span data-value="5"></span>
-                </div>
-            </div>
-            <div id="relationship-value" class="relationship-value">Neutral</div>
+      <!-- 🎤 -> SVG mic icon -->
+      <button class="mic-btn host-btn" id="btn-ja" aria-label="日本語で話す">
+        <svg class="mic-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="2.8" width="6" height="10.8" rx="3"></rect>
+            <path d="M12 6v4.5"></path>
+            <path d="M5 11a7 7 0 0 0 14 0"></path>
+            <path d="M12 18v3"></path>
+            <path d="M8 21h8"></path>
+          </g>
+        </svg>
+      </button>
+
+      <div class="slider-container" id="slider-ja-container">
+        <div class="slider-header">
+          <span class="side-label">丁寧</span>
+          <label>関係性 (Relationship)</label>
+          <span class="side-label">親しい</span>
         </div>
+
+        <div class="range-wrap">
+          <input type="range" id="relationship" min="1" max="5" value="3" step="1" />
+          <div class="relationship-ticks">
+            <span data-value="1"></span>
+            <span data-value="2"></span>
+            <span data-value="3"></span>
+            <span data-value="4"></span>
+            <span data-value="5"></span>
+          </div>
+        </div>
+
+        <div id="relationship-value" class="relationship-value">Neutral</div>
+      </div>
     </div>
 
-    <button id="swap-btn" class="swap-btn" type="button" aria-label="上下の画面を入れ替える" aria-pressed="false">
-        <span class="swap-btn__icon" aria-hidden="true">⇅</span>
+    <!-- ===== Swap Button ===== -->
+    <button
+      id="swap-btn"
+      class="swap-btn"
+      type="button"
+      aria-label="上下の画面を入れ替える"
+      aria-pressed="false"
+    >
+      <span class="swap-btn__icon" aria-hidden="true">⇅</span>
     </button>
-</div>
+  </div>
 
-<script src="script.js"></script>
-
+  <script src="script.js"></script>
 </body>
 </html>
